@@ -15,4 +15,7 @@ streamlit run app.py
 
 `models/en_iyi_model.joblib` ve `models/feature_names.joblib` dosyaları, `proje1_meme_kanseri.ipynb` notebook'unun sonundaki kayıt hücresinden üretildi (Logistic Regression, hiperparametre optimizasyonu sonrası test setinde ~%98 doğruluk, ~%99.5 ROC-AUC).
 
-## Yapı
+
+## Canlı Demo
+
+https://meme-kanseri-demo-7dvtwezmkbq2hd9to677xq.streamlit.app

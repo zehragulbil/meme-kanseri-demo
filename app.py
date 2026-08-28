@@ -271,13 +271,14 @@ def load_model():
 
 
 def init_state():
-    if "values" not in st.session_state:
-        st.session_state.feat_values = {f: FEATURE_STATS[f]["mean"] for f in FEATURE_ORDER}
+    for f in FEATURE_ORDER:
+        if f"slider_{f}" not in st.session_state:
+            st.session_state[f"slider_{f}"] = FEATURE_STATS[f]["mean"]
 
 
 def load_example(example: dict):
     for f in FEATURE_ORDER:
-        st.session_state.feat_values[f] = example[f]
+        st.session_state[f"slider_{f}"] = example[f]
 
 
 st.title("🩺 Meme Kanseri Teşhis Demosu")
@@ -323,18 +324,17 @@ for tab, (group_name, feats) in zip(tabs, GROUPS.items()):
         for i, feat in enumerate(feats):
             s = FEATURE_STATS[feat]
             with cols[i % 2]:
-                st.session_state.feat_values[feat] = st.slider(
+                st.slider(
                     feat,
                     min_value=float(s["min"]),
                     max_value=float(s["max"]),
-                    value=float(st.session_state.feat_values[feat]),
                     key=f"slider_{feat}",
                 )
 
 st.divider()
 
 if st.button("Tahmin Et", type="primary", disabled=not model_loaded):
-    row = pd.DataFrame([[st.session_state.feat_values[f] for f in feature_names]], columns=feature_names)
+    row = pd.DataFrame([[st.session_state[f"slider_{f}"] for f in feature_names]], columns=feature_names)
     pred = model.predict(row)[0]
     proba_benign = model.predict_proba(row)[0, 1]
 
